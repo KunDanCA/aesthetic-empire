@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useCart } from '../context/CartContext';
 
 export default function Home() {
+  const { addToCart } = useCart();
   const categories = [
     { name: 'Anime', img: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80' },
     { name: 'Gaming', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80' },
@@ -111,16 +113,25 @@ export default function Home() {
           {bestSellers.map((item) => (
             <div key={item.id} className="group cursor-pointer">
               <div className="relative aspect-[3/4] overflow-hidden bg-accent mb-4">
-                <img 
-                  src={item.img} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                <Link to={`/product/${item.id}`}>
+                  <img 
+                    src={item.img} 
+                    alt={item.title} 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Link>
                 <div className="absolute bottom-0 w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-black/80 backdrop-blur-sm">
-                   <button className="w-full bg-white text-black py-3 text-sm font-bold tracking-widest uppercase">Quick Add</button>
+                   <button 
+                     onClick={() => addToCart(item, 'A4', item.price)}
+                     className="w-full bg-white text-black py-3 text-sm font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors"
+                   >
+                     Quick Add
+                   </button>
                 </div>
               </div>
-              <h3 className="text-lg font-medium text-white mb-1 group-hover:text-gray-300 transition-colors">{item.title}</h3>
+              <Link to={`/product/${item.id}`}>
+                <h3 className="text-lg font-medium text-white mb-1 group-hover:text-gray-300 transition-colors">{item.title}</h3>
+              </Link>
               <p className="text-gray-400">₹{item.price.toLocaleString('en-IN')}</p>
             </div>
           ))}

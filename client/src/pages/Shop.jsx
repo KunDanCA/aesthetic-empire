@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 export default function Shop() {
+  const { addToCart } = useCart();
   const products = [
     { id: 1, title: "Tokyo Nights", price: 3499, img: 'https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=600&q=80', cat: 'anime' },
     { id: 2, title: "Abstract Wave", price: 2999, img: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80', cat: 'abstract' },
@@ -33,21 +35,30 @@ export default function Shop() {
         {products.map((item) => (
           <div key={item.id} className="group cursor-pointer">
             <div className="relative aspect-[3/4] overflow-hidden bg-accent mb-4">
-              <img 
-                src={item.img} 
-                alt={item.title} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              <Link to={`/product/${item.id}`}>
+                <img 
+                  src={item.img} 
+                  alt={item.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </Link>
               <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 text-xs font-bold uppercase tracking-widest text-white border border-white/10 rounded-full">
                  {item.cat}
               </div>
               <div className="absolute bottom-0 w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform bg-black/80 backdrop-blur-sm">
-                 <button className="w-full bg-white text-black py-3 text-sm font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors">Quick Add</button>
+                 <button 
+                   onClick={() => addToCart(item, 'A4', item.price)}
+                   className="w-full bg-white text-black py-3 text-sm font-bold tracking-widest uppercase hover:bg-gray-200 transition-colors"
+                 >
+                   Quick Add
+                 </button>
               </div>
             </div>
             <div className="flex justify-between items-start">
                <div>
-                 <h3 className="text-lg font-medium text-white mb-1 group-hover:text-gray-300 transition-colors">{item.title}</h3>
+                 <Link to={`/product/${item.id}`}>
+                   <h3 className="text-lg font-medium text-white mb-1 group-hover:text-gray-300 transition-colors">{item.title}</h3>
+                 </Link>
                  <p className="text-gray-400">₹{item.price.toLocaleString('en-IN')}</p>
                </div>
             </div>
